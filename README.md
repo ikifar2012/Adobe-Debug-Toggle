@@ -14,6 +14,12 @@ irm https://raw.githubusercontent.com/ikifar2012/Adobe-Debug-Toggle/main/ToggleA
 3. Enter the number for the action you want.
 4. Restart Premiere Pro.
 
+After completing an action, the script returns to the main menu so you can perform another action. Choose option `5` to exit.
+
+When enabling or disabling `PlayerDebugMode`, you can apply the change to every detected CSXS registry version or select one version. The version list also shows each version's current state.
+
+The main menu displays every detected CSXS version and reports `PlayerDebugMode` as enabled, disabled, or not set. This status refreshes after every action.
+
 ## Run instantly with `| iex`
 
 Open **PowerShell** and run:
@@ -40,11 +46,19 @@ Choose option `3` to scan `%APPDATA%\Adobe\CEP\extensions` for the current user'
 
 The default remote-debugging port is `8088`; you can enter a different port when prompted. After opening the panel in its Adobe application, visit `http://localhost:8088/` (or your chosen port) in Chrome.
 
-When you are finished debugging, choose option `4`, select the extension, and confirm removal. The script removes only the `.debug` file at the top level of that selected extension.
+If the selected extension already has a `.debug` file, the script displays its extension IDs, hosts, and ports. You can continue with those settings, change and replace them, or cancel.
+
+When you are finished debugging, choose option `4`, select the extension, and confirm removal. Removal defaults to yes when you press Enter. The script removes only the `.debug` file at the top level of that selected extension.
+
+After creating a `.debug` file, the script offers to enable `PlayerDebugMode` for the extension's required CSXS version only when it is not already enabled. After removing a `.debug` file, it offers to disable `PlayerDebugMode` only when it is currently enabled.
+
+The disable offer is still shown when you decline `.debug` removal or when the selected extension has no `.debug` file, provided that version's `PlayerDebugMode` is currently enabled.
+
+These `PlayerDebugMode` suggestions default to yes, so pressing Enter applies the suggested change.
 
 ## What this changes
 
-The script updates `PlayerDebugMode` in all matching registry paths:
+The script updates `PlayerDebugMode` in either all matching registry paths or the single CSXS version you select:
 
 - `HKCU:\Software\Adobe\CSXS*`
 
